@@ -1,68 +1,130 @@
-import Image from "next/image";
+import Link from "next/link";
+import SocialIcon from "./components/SocialIcon";
+import ProjectVisual from "./components/ProjectVisual";
+import { profile, projects, skills } from "./data/profile";
+
+function GitHubIcon() {
+  return <SocialIcon type="github" />;
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="portfolio-shell">
+      <aside className="left-panel">
+        <div className="profile-placeholder" role="img" aria-label="Profile photo placeholder">
+          <div className="placeholder-head" />
+          <div className="placeholder-body" />
+          <span>PHOTO</span>
+        </div>
+        <div className="intro-copy">
+          <p className="eyebrow">HELLO, I&apos;M</p>
+          <h1>Hi,<br />I&apos;m <span>{profile.displayName}.</span></h1>
+          <p>
+            Computer Science student at <mark className="mint">GITAM Hyderabad</mark>, building practical
+            full-stack projects and exploring <mark className="blue">AI &amp; ML</mark>.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="social-row">
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-button"><GitHubIcon /></a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-button"><SocialIcon type="linkedin" /></a>
+          <span className="icon-button muted" aria-label="Email placeholder" title="Email placeholder"><SocialIcon type="email" /></span>
         </div>
+      </aside>
+
+      <main className="right-column">
+        <nav className="top-nav" aria-label="Primary navigation">
+          <div className="nav-tabs">
+            <a href="#work" className="nav-active">Work</a>
+            <Link href="/about">About</Link>
+            <a href="#contact">Contact</a>
+            {profile.resume ? <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a> : <span className="nav-disabled" title="Resume placeholder">Resume</span>}
+          </div>
+        </nav>
+
+        <section id="work" className="work-section">
+          <div className="section-heading">
+            <p>SELECTED WORK</p>
+            <h2>Projects &amp; experience</h2>
+          </div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.name} style={{ "--accent": project.accent } as React.CSSProperties}>
+                <div className="project-card-top">
+                  <div>
+                    <p>{project.type}</p>
+                    <h3>{project.name}</h3>
+                  </div>
+                  <span className="status">{project.status}</span>
+                </div>
+                <ProjectVisual variant={project.variant} />
+                <div className="project-info">
+                  <p>{project.description}</p>
+                  <ul>
+                    {project.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
+                  </ul>
+                  <div className="tech-row">
+                    {project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
+                  </div>
+                  {project.github ? (
+                    <a className="github-link" href={project.github} target="_blank" rel="noopener noreferrer">
+                      View on GitHub <span>↗</span>
+                    </a>
+                  ) : (
+                    <span className="github-link disabled">Project details pending</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="skills" className="skills-section">
+          <div className="section-heading">
+            <p>TOOLS &amp; TECHNOLOGIES</p>
+            <h2>Skills I&apos;m building</h2>
+          </div>
+          <div className="skills-grid">
+            {skills.map((group) => (
+              <article className="skill-card" key={group.title}>
+                <h3>{group.title}</h3>
+                <div>{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="experience-section">
+          <div className="section-heading">
+            <p>JOURNEY</p>
+            <h2>Experience &amp; education</h2>
+          </div>
+          <div className="timeline">
+            <article>
+              <time>May 2026 — Present</time>
+              <div>
+                <h3>Intern · Caarya Ventures</h3>
+                <p>Contributing to university and student-oriented initiatives, including coordination across student and pod groups.</p>
+              </div>
+            </article>
+            <article>
+              <time>2024 — 2028</time>
+              <div>
+                <h3>B.Tech · GITAM, Hyderabad</h3>
+                <p>Computer Science and Engineering · Current CGPA: {profile.education.cgpa} after fourth semester.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <p>LET&apos;S CONNECT</p>
+          <h2>Building, learning, and open to new conversations.</h2>
+          <div>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="contact-button">LinkedIn ↗</a>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="contact-button dark">GitHub ↗</a>
+          </div>
+          <small>Email: placeholder — add <code>public/resume.pdf</code> and your email before publishing.</small>
+        </section>
       </main>
     </div>
   );

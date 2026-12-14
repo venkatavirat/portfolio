@@ -1,0 +1,77 @@
+export const profile = {
+  name: "Venkata Virat Vallabhaneni",
+  displayName: "Virat",
+  location: "Hyderabad, Telangana, India",
+  education: {
+    degree: "B.Tech in Computer Science and Engineering",
+    university: "GITAM, Hyderabad",
+    graduation: "2028",
+    cgpa: "8.87/10",
+  },
+  links: {
+    github: "https://github.com/venkatavirat",
+    linkedin: "https://www.linkedin.com/in/venkata-virat-vallabhaneni-118b69347/",
+  },
+  email: null,
+  resume: null,
+};
+
+export const skills = [
+  { title: "Languages", items: ["JavaScript", "Python"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React.js", "Vite"] },
+  { title: "Backend", items: ["Node.js", "Express.js", "Flask"] },
+  { title: "Database", items: ["MongoDB"] },
+  { title: "Developer Tools", items: ["Git", "GitHub", "VS Code", "npm"] },
+  { title: "Exploring", items: ["Artificial Intelligence", "Machine Learning", "Generative AI", "Retrieval-Augmented Generation"] },
+];
+
+export const projects = [
+  {
+    name: "SpendWise",
+    type: "Personal finance",
+    status: "Under development",
+    description:
+      "A full-stack learning project for recording transactions and understanding everyday spending habits.",
+    features: ["Add transactions", "Recent activity", "Transaction history", "Spending analytics planned"],
+    technologies: ["React.js", "JavaScript", "Vite", "CSS", "Node.js", "Express.js", "MongoDB planned"],
+    github: "https://github.com/venkatavirat/SpendWise",
+    accent: "#FF6B6B",
+    variant: "spend",
+  },
+  {
+    name: "TaskFlow",
+    type: "Student productivity",
+    status: "In development",
+    description:
+      "A student-first productivity workspace for organizing academic tasks, deadlines and university responsibilities.",
+    features: ["Personal tasks", "Priority scheduling", "Deadline tracking", "Academic calendar planned"],
+    technologies: ["React", "Node.js", "Express", "MongoDB", "JavaScript"],
+    github: "https://github.com/venkatavirat/taskflow",
+    accent: "#F5C944",
+    variant: "task",
+  },
+  {
+    name: "G-Notes",
+    type: "University notes platform",
+    status: "Active development",
+    description:
+      "A GITAM-focused platform for uploading, organizing, searching and downloading academic notes.",
+    features: ["JWT authentication", "Note search", "PDF/PPT uploads", "Semester filters", "Uploader controls"],
+    technologies: ["React", "Express", "MongoDB", "Cloudinary", "JWT"],
+    github: "https://github.com/venkatavirat/G-Notes",
+    accent: "#62C48A",
+    variant: "notes",
+  },
+  {
+    name: "DP World ITS Hyderabad",
+    type: "Hackathon project",
+    status: "Hackathon 2026",
+    description:
+      "Participated in the DP World ITS Hyderabad 2026 hackathon, working on an AI-based project.",
+    features: ["AI project", "Hackathon collaboration", "Problem exploration", "Details to be updated"],
+    technologies: ["AI / ML", "Project details pending"],
+    github: null,
+    accent: "#5AA3F0",
+    variant: "hack",
+  },
+];
