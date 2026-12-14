@@ -69,9 +69,23 @@ export default function Home() {
                     {project.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
                   </ul>
                   <div className="tech-row">
-                    {project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
+                    {("showAllTechnologies" in project && project.showAllTechnologies
+                      ? project.technologies
+                      : project.technologies.slice(0, 4)
+                    ).map((tech) => <span key={tech}>{tech}</span>)}
                   </div>
-                  {project.github ? (
+                  {"liveDemo" in project && project.liveDemo ? (
+                    <div className="project-actions">
+                      <a className="contact-button dark" href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                        Live Demo ↗
+                      </a>
+                      {project.github && (
+                        <a className="contact-button" href={project.github} target="_blank" rel="noopener noreferrer">
+                          GitHub ↗
+                        </a>
+                      )}
+                    </div>
+                  ) : project.github ? (
                     <a className="github-link" href={project.github} target="_blank" rel="noopener noreferrer">
                       View on GitHub <span>↗</span>
                     </a>

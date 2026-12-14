@@ -128,6 +128,7 @@ mark.coral { background: var(--coral); color: white; }
 .project-info li::before { content:"— ";color:var(--accent); }
 .tech-row { display:flex;flex-wrap:wrap;gap:6px;min-height:31px; }
 .tech-row span { padding:5px 8px;border:1.5px solid var(--ink);border-radius:6px;background:#f5f5ef;font-size:10px;font-weight:800; }
+.project-actions { display:flex;flex-wrap:wrap;gap:10px;margin-top:15px; }
 .github-link { display:inline-flex;align-items:center;gap:8px;margin-top:15px;font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:4px; }
 .github-link span { font-size:16px; }.github-link.disabled{color:#777;text-decoration:none;}
 
