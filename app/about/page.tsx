@@ -13,7 +13,7 @@ export default function AboutPage() {
             alt="Portrait of Virat Vallabhaneni"
             fill
             sizes="(max-width: 760px) 150px, (max-width: 1120px) 180px, 210px"
-            style={{ objectFit: "cover", objectPosition: "center 12%" }}
+            style={{ borderRadius: "50%", objectFit: "cover", objectPosition: "center 8%" }}
             preload
           />
         </div>

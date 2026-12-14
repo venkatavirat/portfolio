@@ -33,7 +33,7 @@ export default function ProjectVisual({ variant }: { variant: string }) {
       {variant === "hack" && (
         <div className="hack-mark">
           <span>DP WORLD</span>
-          <b>ITS</b>
+          <b>BITS</b>
           <small>HYDERABAD · 2026</small>
         </div>
       )}

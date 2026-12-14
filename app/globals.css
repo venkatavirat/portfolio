@@ -26,7 +26,7 @@ button, a { cursor: pointer; }
   padding: 44px 38px; border-right: 2.5px solid var(--ink); background: white; z-index: 20;
 }
 .profile-placeholder {
-  position: relative; width: 210px; height: 210px; overflow: hidden;
+  position: relative; width: 210px; height: 210px; aspect-ratio: 1 / 1; flex: 0 0 auto; overflow: hidden;
   border: 3px solid var(--ink); border-radius: 50%; background: #dcefe2;
   box-shadow: 5px 5px 0 var(--ink);
 }
@@ -78,7 +78,6 @@ mark.coral { background: var(--coral); color: white; }
 .nav-tabs a, .nav-tabs span { display: block; padding: 7px 17px; border-radius: 8px; font-size: 13px; font-weight: 800; }
 .nav-tabs a:hover { background: #f1f1eb; }
 .nav-tabs .nav-active { background: var(--coral); border: 2px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); }
-.nav-disabled { color: #aaa; cursor: not-allowed; }
 
 .work-section, .skills-section, .experience-section { padding-top: 72px; }
 .section-heading { margin-bottom: 24px; }

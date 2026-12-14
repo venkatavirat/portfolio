@@ -12,8 +12,8 @@ export const profile = {
     github: "https://github.com/venkatavirat",
     linkedin: "https://www.linkedin.com/in/venkata-virat-vallabhaneni-118b69347/",
   },
-  email: null,
-  resume: null,
+  email: "vvenkatavirat@gmail.com",
+  resume: "/Resume.pdf",
 };
 
 export const skills = [
@@ -63,11 +63,11 @@ export const projects = [
     variant: "notes",
   },
   {
-    name: "DP World ITS Hyderabad",
+    name: "DP World BITS Hyderabad 2026 Hackathon",
     type: "Hackathon project",
     status: "Hackathon 2026",
     description:
-      "Participated in the DP World ITS Hyderabad 2026 hackathon, working on an AI-based project.",
+      "Participated in the DP World BITS Hyderabad 2026 Hackathon, working on an AI-based project.",
     features: ["AI project", "Hackathon collaboration", "Problem exploration", "Details to be updated"],
     technologies: ["AI / ML", "Project details pending"],
     github: null,

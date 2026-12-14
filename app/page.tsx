@@ -18,7 +18,7 @@ export default function Home() {
             alt="Portrait of Virat Vallabhaneni"
             fill
             sizes="(max-width: 760px) 150px, (max-width: 1120px) 180px, 210px"
-            style={{ objectFit: "cover", objectPosition: "center 12%" }}
+            style={{ borderRadius: "50%", objectFit: "cover", objectPosition: "center 8%" }}
             preload
           />
         </div>
@@ -33,7 +33,7 @@ export default function Home() {
         <div className="social-row">
           <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-button"><GitHubIcon /></a>
           <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-button"><SocialIcon type="linkedin" /></a>
-          <span className="icon-button muted" aria-label="Email placeholder" title="Email placeholder"><SocialIcon type="email" /></span>
+          <a href={`mailto:${profile.email}`} className="icon-button muted" aria-label="Email" style={{ cursor: "pointer" }}><SocialIcon type="email" /></a>
         </div>
       </aside>
 
@@ -43,7 +43,7 @@ export default function Home() {
             <a href="#work" className="nav-active">Work</a>
             <Link href="/about">About</Link>
             <a href="#contact">Contact</a>
-            <a href="/Resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-disabled" style={{ cursor: "pointer" }}>Resume</a>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
           </div>
         </nav>
 
@@ -129,7 +129,7 @@ export default function Home() {
             <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="contact-button">LinkedIn ↗</a>
             <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="contact-button dark">GitHub ↗</a>
           </div>
-          <small>Email: placeholder — add <code>public/resume.pdf</code> and your email before publishing.</small>
+          <small>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></small>
         </section>
       </main>
     </div>

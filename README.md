@@ -23,11 +23,11 @@ npm start
 
 Edit `app/data/profile.ts` for links, education, skills, and projects.
 
-Missing assets:
+Personal assets:
 
-- Replace the profile illustration with a real portrait at `public/profile.jpg`.
-- Add an email address and update `app/data/profile.ts`.
-- Add `public/resume.pdf` and set `profile.resume` to `/resume.pdf`.
+- Profile photo: `public/images/Profile.jpeg`
+- Resume PDF: `public/Resume.pdf`
+- Contact email: `vvenkatavirat@gmail.com`
 
 ## Publishing
 
