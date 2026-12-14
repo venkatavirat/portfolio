@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import SocialIcon from "./components/SocialIcon";
 import ProjectVisual from "./components/ProjectVisual";
 import { profile, projects, skills } from "./data/profile";
@@ -11,10 +12,15 @@ export default function Home() {
   return (
     <div className="portfolio-shell">
       <aside className="left-panel">
-        <div className="profile-placeholder" role="img" aria-label="Profile photo placeholder">
-          <div className="placeholder-head" />
-          <div className="placeholder-body" />
-          <span>PHOTO</span>
+        <div className="profile-placeholder">
+          <Image
+            src="/images/Profile.jpeg"
+            alt="Portrait of Virat Vallabhaneni"
+            fill
+            sizes="(max-width: 760px) 150px, (max-width: 1120px) 180px, 210px"
+            style={{ objectFit: "cover", objectPosition: "center 12%" }}
+            preload
+          />
         </div>
         <div className="intro-copy">
           <p className="eyebrow">HELLO, I&apos;M</p>
@@ -37,7 +43,7 @@ export default function Home() {
             <a href="#work" className="nav-active">Work</a>
             <Link href="/about">About</Link>
             <a href="#contact">Contact</a>
-            {profile.resume ? <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a> : <span className="nav-disabled" title="Resume placeholder">Resume</span>}
+            <a href="/Resume.pdf" target="_blank" rel="noopener noreferrer" className="nav-disabled" style={{ cursor: "pointer" }}>Resume</a>
           </div>
         </nav>
 

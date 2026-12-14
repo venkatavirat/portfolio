@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import SocialIcon from "../components/SocialIcon";
 import { profile } from "../data/profile";
 
@@ -6,10 +7,15 @@ export default function AboutPage() {
   return (
     <div className="portfolio-shell about-shell">
       <aside className="left-panel">
-        <div className="profile-placeholder" role="img" aria-label="Profile photo placeholder">
-          <div className="placeholder-head" />
-          <div className="placeholder-body" />
-          <span>PHOTO</span>
+        <div className="profile-placeholder">
+          <Image
+            src="/images/Profile.jpeg"
+            alt="Portrait of Virat Vallabhaneni"
+            fill
+            sizes="(max-width: 760px) 150px, (max-width: 1120px) 180px, 210px"
+            style={{ objectFit: "cover", objectPosition: "center 12%" }}
+            preload
+          />
         </div>
         <div className="intro-copy">
           <p className="eyebrow">ABOUT ME</p>
