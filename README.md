@@ -26,7 +26,7 @@ Edit `app/data/profile.ts` for links, education, skills, and projects.
 Personal assets:
 
 - Profile photo: `public/images/Profile.jpeg`
-- Resume PDF: `public/Resume.pdf`
+- Resume PDF: `public/Virat_V_Resume.pdf`
 - Contact email: `vvenkatavirat@gmail.com`
 
 ## Publishing

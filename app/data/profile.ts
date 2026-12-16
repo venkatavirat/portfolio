@@ -13,7 +13,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/venkata-virat-vallabhaneni-118b69347/",
   },
   email: "vvenkatavirat@gmail.com",
-  resume: "/Resume.pdf",
+  resume: "/Virat_V_Resume.pdf",
 };
 
 export const skills = [
@@ -75,5 +75,18 @@ export const projects = [
     github: null,
     accent: "#5AA3F0",
     variant: "hack",
+  },
+  {
+    name: "AI Internship Hunter",
+    type: "AI internship platform",
+    status: "Live",
+    description:
+      "An AI-powered platform that helps students discover relevant internships and assess how well each opportunity matches their profile.",
+    features: ["Internship discovery", "AI profile matching", "Match insights"],
+    technologies: ["React", "JavaScript"],
+    github: "https://github.com/venkatavirat/ai-internship-hunter",
+    liveDemo: "https://internship-hunter-jet.vercel.app/",
+    accent: "#62C48A",
+    variant: "hunter",
   },
 ];

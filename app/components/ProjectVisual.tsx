@@ -37,6 +37,19 @@ export default function ProjectVisual({ variant }: { variant: string }) {
           <small>HYDERABAD · 2026</small>
         </div>
       )}
+      {variant === "hunter" && (
+        <div className="hunter-board">
+          <div className="hunter-search">
+            <span>INTERNSHIP MATCH</span>
+            <b>Internship opportunity</b>
+            <i>Profile match</i>
+          </div>
+          <div className="hunter-result">
+            <strong>AI</strong>
+            <div><b>Profile fit</b><i /></div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
